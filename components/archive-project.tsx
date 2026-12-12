@@ -8,7 +8,7 @@ function Drawings({project}: {project: Project}) {
   return <>
     {project.gallery && <section className="archive-gallery" data-layout={project.galleryLayout} aria-label="Project views">
       {project.gallery.map(view => <figure key={view.image}>
-        <DrawingView src={view.image} caption={view.caption || view.title || project.title} label={view.title ? 'Open '+view.title : undefined}><img src={view.image} alt={view.title ?? view.caption} loading="lazy"/></DrawingView>
+        <DrawingView src={view.image} caption={view.caption || view.title || project.title} label={view.title ? 'Open '+view.title : undefined}><img src={view.image} width={view.width} height={view.height} alt={view.title ?? view.caption} loading="lazy"/></DrawingView>
         {!view.hideCaption && <figcaption>{view.title && <h3>{view.title}</h3>}{view.caption}</figcaption>}
       </figure>)}
     </section>}

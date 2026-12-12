@@ -19,7 +19,7 @@ type Study = {
   closingView?: { image: string; caption: string };
   gallerySource?: { url: string; label: string };
   fullImage?: { src: string; width: number; height: number };
-  gallery?: { image: string; title?: string; caption: string; hideCaption?: boolean }[];
+  gallery?: { image: string; width: number; height: number; title?: string; caption: string; hideCaption?: boolean }[];
   boards?: { image: string; caption: string }[];
   records: RecordLink[]; extra?: { image: string; caption: string };
 };
@@ -34,10 +34,10 @@ export const studies: Study[] = [
     contribution:'I led the landscape zoning and spatial framework, shaping how guests move between pools. The bends of the Adige River informed the hotel pool, while vineyard terraces inspired the event pool. I developed the grading and accessible routes and produced CGI views to communicate the design.', records:[],
     galleryLayout:'thermal',
     gallery:[
-      {image:asset('aquarden-plan-revised'),caption:'Aquardens thermal park expansion, BIG. Photorealistic masterplan drawn and rendered by Yizhan (Eden) Zhang.'},
-      {image:asset('aquarden-river'),caption:'The river-inspired pool beside the hotel.'},
-      {image:asset('aquarden-terraces'),caption:'Wine tasting beside the terraced event pool.'},
-      {image:asset('aquarden-terracotta'),caption:'The terracotta canopy curves around the pools and gardens.'}
+      {image:asset('aquarden-plan-revised'),width:4000,height:2829,caption:'Aquardens thermal park expansion, BIG. Photorealistic masterplan drawn and rendered by Yizhan (Eden) Zhang.'},
+      {image:asset('aquarden-river'),width:2000,height:2000,caption:'The river-inspired pool beside the hotel.'},
+      {image:asset('aquarden-terraces'),width:2000,height:1116,caption:'Wine tasting beside the terraced event pool.'},
+      {image:asset('aquarden-terracotta'),width:2100,height:1156,caption:'The terracotta canopy curves around the pools and gardens.'}
     ]
   },
   {
@@ -45,7 +45,7 @@ export const studies: Study[] = [
     place: 'Diejiao, Foshan, China', period: '2021', practice: 'IFLA Europe student competition',
     role: 'Team lead',
     image: '/images/archive/dragon-original.webp',
-    gallery:[{image:asset('dragon-competition-trimmed'),caption:'Full IFLA Europe competition board. Open the drawing to explore the racecourse and spectator routes.'}],
+    gallery:[{image:asset('dragon-competition-trimmed'),width:2856,height:1981,caption:'Full IFLA Europe competition board. Open the drawing to explore the racecourse and spectator routes.'}],
     caption: 'Dongsheng racecourse, Diejiao. The plan follows the boats around the bend and shows where spectators can walk, cross the water and watch from the banks.',
     tags: ['Dragon boat', 'Drifting Dragon Boat Flume Landscape Design', 'Waterways', 'Spectator safety', 'Competition', 'IFLA Europe'],
     overview: 'In Diejiao, crews of 50 steer 25-metre dragon boats around bends in waterways averaging just six metres wide. Drawing on the rules of motor drifting, we mapped the racing line through S-, C- and L-shaped turns. Spectators gather close to the banks to see the boats drift, leaving little room for people to pass. Our proposal reorganised routes and viewing areas around the turns.',
@@ -58,11 +58,11 @@ export const studies: Study[] = [
     role: 'Principal landscape designer, pre-qualification team', image: asset('sanya-aerial'),
     caption: 'Aerial view of the proposed waterfront at Dadonghai Bay.',
     gallery: [
-      {image:asset('sanya-plan'), caption:'Competition masterplan for Sanya Dadonghai. BIG-led consortium, 2026. Photorealistic masterplan drawn and rendered by Yizhan (Eden) Zhang.'},
-      {image:asset('sanya-retail-courtyard'), hideCaption:true, caption:'The retail village opens onto a planted courtyard with water jets and shaded seating.'},
-      {image:asset('sanya-view'), hideCaption:true, caption:'A view corridor opens from the shaded courtyards towards the sea.'},
-      {image:asset('sanya-promenade'), hideCaption:true, caption:'Planted terraces along the beachfront promenade. Visualisation by Yizhan (Eden) Zhang.'},
-      {image:asset('sanya-sports-boulevard'), hideCaption:true, caption:'A palm-lined boulevard connects the sports district to the beach.'}
+      {image:asset('sanya-plan'),width:2100,height:1451, caption:'Competition masterplan for Sanya Dadonghai. BIG-led consortium, 2026. Photorealistic masterplan drawn and rendered by Yizhan (Eden) Zhang.'},
+      {image:asset('sanya-retail-courtyard'),width:2100,height:1181, hideCaption:true, caption:'The retail village opens onto a planted courtyard with water jets and shaded seating.'},
+      {image:asset('sanya-view'),width:2100,height:1181, hideCaption:true, caption:'A view corridor opens from the shaded courtyards towards the sea.'},
+      {image:asset('sanya-promenade'),width:2100,height:1172, hideCaption:true, caption:'Planted terraces along the beachfront promenade. Visualisation by Yizhan (Eden) Zhang.'},
+      {image:asset('sanya-sports-boulevard'),width:2100,height:1181, hideCaption:true, caption:'A palm-lined boulevard connects the sports district to the beach.'}
     ],
     closingView:{image:asset('sanya-sea-panorama'),caption:'Dadonghai Bay seen from the sea at night. Visualisation by Yizhan (Eden) Zhang.'},
     tags: ['Coastal landscape', 'Competition', 'Masterplanning', 'Waterfront'],
@@ -75,8 +75,8 @@ export const studies: Study[] = [
     image:asset('athuraya-plateau'),caption:'Aerial view of A’Thuraya City on the plateaus of Bausher Heights. Masterplan by BIG.',
     galleryLayout:'pair',
     gallery:[
-      {image:asset('athuraya-courtyard'),caption:'Stepped seating and trees surround a water feature in a neighbourhood courtyard.'},
-      {image:asset('athuraya-arcade'),caption:'Shaded arcades open onto a pedestrian square planted with palms.'}
+      {image:asset('athuraya-courtyard'),width:1920,height:1080,caption:'Stepped seating and trees surround a water feature in a neighbourhood courtyard.'},
+      {image:asset('athuraya-arcade'),width:1919,height:1080,caption:'Shaded arcades open onto a pedestrian square planted with palms.'}
     ],
     tags:['Masterplanning','Terrain','Public realm','Circulation','MIPIM'],
     overview:'At Bausher Heights in Muscat, a series of plateaus and cliffs sets the levels for new neighbourhoods. Streets follow the slopes, while pedestrian routes link shaded courtyards, planted squares and arcades. Changes in elevation shape the public realm at both scales, from the alignment of a hillside road to the steps and terraces where people sit together.',
@@ -101,7 +101,7 @@ export const studies: Study[] = [
   {
     slug:'masterplanet',title:'Masterplanet', subtitle:'Masterplanning for a living planet',collection:'Professional',place:'Global research',period:'2022',practice:'BIG',role:'Design Assistant',image:asset('masterplanet-district'),
     caption:'District axonometric from BIG’s Masterplanet research, showing planting, mobility and energy systems together.',
-    gallery:[{image:asset('masterplanet-formgiving'),caption:'Plan for the Planet, published in BIG’s book FORMGIVING.'}],
+    gallery:[{image:asset('masterplanet-formgiving'),width:1620,height:1080,caption:'Plan for the Planet, published in BIG’s book FORMGIVING.'}],
     tags:['Research','Energy','Axonometric','Visualisation','Publication'],
     overview:'Masterplanet asks what a masterplan could do at the scale of the planet. BIG traced how renewable electricity could power hydrogen production and steelmaking, then brought the same question down to the scale of a neighbourhood. A district drawing shows how streets can accommodate electric transport, collect rainwater and give people shade beneath a continuous tree canopy.',
     contribution:'I developed 3D models, diagrams and animation sequences explaining how renewable electricity could support hydrogen production and steelmaking. I also worked on the modelling and graphics for the district axonometric published in BIG’s sustainability report.',
@@ -114,9 +114,9 @@ export const studies: Study[] = [
     openingView:{image:'/images/heterotopia.webp',caption:'Rendered site plan'},
     galleryLayout:'exhibition',
     gallery:[
-      {image:asset('pumping-studio-page-60'),title:'Project Hero Image',caption:''},
-      {image:asset('pumping-show-guide'),title:'Physical Guide Map',caption:'This map provides visitors with hierarchical site information including site location, history, iterations, accessibility, useful services, and attractions. It explores visitor’s needs and links interactive and educational aspects of the project.'},
-      {image:asset('pumping-show-models'),title:'Collection of Physical Models',caption:'Models demonstrate the dynamic, physical interaction during the design process. The 1:1000 model is built on the analytical base. The 1:200 model focuses on the zone of Turbine Square. The 1:50 model is a cut-out of the Grand Stairs.'}
+      {image:asset('pumping-studio-page-60'),width:2263,height:3200,title:'Project Hero Image',caption:''},
+      {image:asset('pumping-show-guide'),width:2600,height:2015,title:'Physical Guide Map',caption:'This map provides visitors with hierarchical site information including site location, history, iterations, accessibility, useful services, and attractions. It explores visitor’s needs and links interactive and educational aspects of the project.'},
+      {image:asset('pumping-show-models'),width:2600,height:1480,title:'Collection of Physical Models',caption:'Models demonstrate the dynamic, physical interaction during the design process. The 1:1000 model is built on the analytical base. The 1:200 model focuses on the zone of Turbine Square. The 1:50 model is a cut-out of the Grand Stairs.'}
     ],
     tags:['Infrastructure','Exhibition','Model making','Hydropower','London'],
     overview:'At Abbey Mills Pumping Station in East London, the machinery that keeps the city running is largely hidden from view. Inspired by Cedric Price’s Fun Palace, I imagined the station grounds as a park where visitors could explore how that machinery works. The design draws on the 66-metre drop inside the shaft, air moving through the vents and the effort of visitors themselves to set water features and installations in motion.',
@@ -128,13 +128,13 @@ export const studies: Study[] = [
     image:asset('medawar-maple-cover'),caption:'The newly planted bed beneath the maple at UCL Medawar Garden. Photograph by Aude Vuilliomenet.',
     galleryLayout:'garden',
     gallery:[
-      {image:asset('medawar-team-framed'),caption:'Students and staff gather around the maple at the opening of the garden. Drone photograph by Yizhan (Eden) Zhang.'},
-      {image:asset('medawar-volunteers'),caption:'Student volunteers beside a raised bed during a gardening session. Photograph by Aude Vuilliomenet.'},
-      {image:asset('garden-planting'),caption:'Volunteers at work in the raised beds. Photograph by Yizhan (Eden) Zhang.'},
-      {image:asset('medawar-clearing'),caption:'Holly and Dow lift slate from the bed, Elena prunes the Mexican orange blossom and Julia clears fallen leaves. Photographs by Aude Vuilliomenet.'},
-      {image:asset('medawar-planting-session'),caption:'Emma divides a Bergenia, Zoe and Niamh discuss where the plants should go, and Ji plants yarrow. Photographs by Aude Vuilliomenet.'},
-      {image:asset('medawar-maple-bed'),caption:'Foliage and flowers fill the bed beneath the maple. Photograph by Yizhan (Eden) Zhang.'},
-      {image:asset('garden-finished'),caption:'The planted border beside the garden path. Photograph by Yizhan (Eden) Zhang.'}
+      {image:asset('medawar-team-framed'),width:1900,height:1245,caption:'Students and staff gather around the maple at the opening of the garden. Drone photograph by Yizhan (Eden) Zhang.'},
+      {image:asset('medawar-volunteers'),width:640,height:512,caption:'Student volunteers beside a raised bed during a gardening session. Photograph by Aude Vuilliomenet.'},
+      {image:asset('garden-planting'),width:1600,height:1198,caption:'Volunteers at work in the raised beds. Photograph by Yizhan (Eden) Zhang.'},
+      {image:asset('medawar-clearing'),width:1602,height:936,caption:'Holly and Dow lift slate from the bed, Elena prunes the Mexican orange blossom and Julia clears fallen leaves. Photographs by Aude Vuilliomenet.'},
+      {image:asset('medawar-planting-session'),width:1606,height:934,caption:'Emma divides a Bergenia, Zoe and Niamh discuss where the plants should go, and Ji plants yarrow. Photographs by Aude Vuilliomenet.'},
+      {image:asset('medawar-maple-bed'),width:827,height:1182,caption:'Foliage and flowers fill the bed beneath the maple. Photograph by Yizhan (Eden) Zhang.'},
+      {image:asset('garden-finished'),width:827,height:1177,caption:'The planted border beside the garden path. Photograph by Yizhan (Eden) Zhang.'}
     ],
     tags:['Planting','Rewilding','Community','Photography','London'],
     overview:'Students, volunteers and UCL gardeners worked over four sessions to replant an underused campus garden. Herbs and flowering perennials brought seasonal colour and food for pollinators.',
@@ -152,13 +152,13 @@ export const studies: Study[] = [
     slug:'jincheng-station',title:'Jincheng Station Front Plaza', subtitle:'First Prize of Jincheng Youth Design Competition for Urban Micro-Renewal',collection:'Independent',place:'Jincheng, China',period:'2026',practice:'Independent competition entry',role:'Sole designer',image:asset('jincheng-water-feature'),video:'/video/jincheng-station-film.mp4',
     caption:'Jincheng Station Front Plaza. Full competition film by Yizhan (Eden) Zhang.',
     gallery:[
-      {image:asset('jincheng-aerial'),caption:'The station forecourt seen from above, with direct routes to the entrance and shaded places for programmes.'},
-      {image:asset('jincheng-arrival'),caption:'The main arrival and drop-off, looking along the planted axis towards the station.'},
-      {image:asset('jincheng-play'),caption:'The children’s play area sits beside shaded seating for families.'},
-      {image:asset('jincheng-social-loop'),caption:'The social loop brings seating and gathering spaces beneath a continuous canopy.'},
-      {image:asset('jincheng-water-feature'),caption:'The luggage belt water feature on the arrival axis frames the view towards the flying horse sculpture.'},
-      {image:asset('jincheng-museum'),caption:'The railway museum and its forecourt at dusk.'},
-      {image:asset('jincheng-events-plaza'),caption:'The octagonal plaza at night, designed for markets, open-air films and performances.'}
+      {image:asset('jincheng-aerial'),width:2000,height:1115,caption:'The station forecourt seen from above, with direct routes to the entrance and shaded places for programmes.'},
+      {image:asset('jincheng-arrival'),width:2000,height:1123,caption:'The main arrival and drop-off, looking along the planted axis towards the station.'},
+      {image:asset('jincheng-play'),width:2000,height:1125,caption:'The children’s play area sits beside shaded seating for families.'},
+      {image:asset('jincheng-social-loop'),width:2000,height:1125,caption:'The social loop brings seating and gathering spaces beneath a continuous canopy.'},
+      {image:asset('jincheng-water-feature'),width:2000,height:1125,caption:'The luggage belt water feature on the arrival axis frames the view towards the flying horse sculpture.'},
+      {image:asset('jincheng-museum'),width:2000,height:1118,caption:'The railway museum and its forecourt at dusk.'},
+      {image:asset('jincheng-events-plaza'),width:2000,height:1125,caption:'The octagonal plaza at night, designed for markets, open-air films and performances.'}
     ],
     boards:[
       {image:asset('jincheng-board-1'),caption:'Site context, railway history and the daily rhythms of passengers and residents.'},
